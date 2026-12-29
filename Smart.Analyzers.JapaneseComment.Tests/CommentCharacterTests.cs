@@ -7,12 +7,17 @@ public sealed class CommentCharacterTests
     [InlineData("// Ａ", RuleIdentifiers.AlphabetInCommentShouldBeNarrow)]
     [InlineData("// １", RuleIdentifiers.NumericCharacterInCommentShouldBeNarrow)]
     [InlineData("//　", RuleIdentifiers.SpaceInCommentShouldBeNarrow)]
+    [InlineData("// ‘", RuleIdentifiers.SingleQuotationInCommentShouldBeNarrow)]
     [InlineData("// ’", RuleIdentifiers.SingleQuotationInCommentShouldBeNarrow)]
+    [InlineData("// “", RuleIdentifiers.DoubleQuotationInCommentShouldBeNarrow)]
     [InlineData("// ”", RuleIdentifiers.DoubleQuotationInCommentShouldBeNarrow)]
+    [InlineData("// ＂", RuleIdentifiers.QuotationMarkInCommentShouldBeNarrow)]
     [InlineData("// ＃", RuleIdentifiers.SharpInCommentShouldBeNarrow)]
     [InlineData("// ＄", RuleIdentifiers.DollarInCommentShouldBeNarrow)]
     [InlineData("// ％", RuleIdentifiers.PercentInCommentShouldBeNarrow)]
+    [InlineData("// ＇", RuleIdentifiers.ApostropheInCommentShouldBeNarrow)]
     [InlineData("// （", RuleIdentifiers.ParenthesisInCommentShouldBeNarrow)]
+    [InlineData("// ）", RuleIdentifiers.ParenthesisInCommentShouldBeNarrow)]
     [InlineData("// ＊", RuleIdentifiers.AsteriskInCommentShouldBeNarrow)]
     [InlineData("// ＋", RuleIdentifiers.PlusInCommentShouldBeNarrow)]
     [InlineData("// －", RuleIdentifiers.HyphenInCommentShouldBeNarrow)]
@@ -24,7 +29,14 @@ public sealed class CommentCharacterTests
     [InlineData("// ＞", RuleIdentifiers.GreaterThanInCommentShouldBeNarrow)]
     [InlineData("// ＠", RuleIdentifiers.AtMarkInCommentShouldBeNarrow)]
     [InlineData("// ［", RuleIdentifiers.SquareBracketInCommentShouldBeNarrow)]
+    [InlineData("// ］", RuleIdentifiers.SquareBracketInCommentShouldBeNarrow)]
+    [InlineData("// ＼", RuleIdentifiers.BackslashInCommentShouldBeNarrow)]
+    [InlineData("// ＾", RuleIdentifiers.CaretInCommentShouldBeNarrow)]
+    [InlineData("// ＿", RuleIdentifiers.UnderscoreInCommentShouldBeNarrow)]
+    [InlineData("// ｀", RuleIdentifiers.BacktickInCommentShouldBeNarrow)]
     [InlineData("// ｛", RuleIdentifiers.CurlyBracketInCommentShouldBeNarrow)]
+    [InlineData("// ｝", RuleIdentifiers.CurlyBracketInCommentShouldBeNarrow)]
+    [InlineData("// ｜", RuleIdentifiers.VerticalBarInCommentShouldBeNarrow)]
     [InlineData("// ￥", RuleIdentifiers.YenInCommentShouldBeNarrow)]
     public void EnabledByDefaultRuleReportsSingleDiagnostic(string source, string expectedId)
     {
@@ -39,6 +51,9 @@ public sealed class CommentCharacterTests
     [InlineData("// ascii only")]
     [InlineData("//")]
     [InlineData("// 日本語のコメント")]
+    [InlineData("// 1～10、「」・ー")]
+    [InlineData("class C { string s = \"// ｱ /* Ａ */\"; }")]
+    [InlineData("class C { string s = @\"// ｱ\"; }")]
     public void NarrowOrUntargetedContentReportsNothing(string source) =>
         Assert.Empty(AnalyzerTestRunner.Run(source));
 
@@ -55,9 +70,8 @@ public sealed class CommentCharacterTests
     }
 
     [Fact]
-    public void SameIssueTwiceIsReportedOnce()
+    public void ConsecutiveCharactersAreReportedOnce()
     {
-        // Two half-width kana collapse into a single diagnostic (flags are deduplicated).
         var diagnostics = AnalyzerTestRunner.Run("// ｱｲ");
 
         var diagnostic = Assert.Single(diagnostics);

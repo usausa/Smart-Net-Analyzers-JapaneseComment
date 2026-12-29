@@ -7,13 +7,17 @@ using Microsoft.CodeAnalysis;
 public sealed class DiagnosticMessageTests
 {
     [Theory]
+    [InlineData("‘", RuleIdentifiers.SingleQuotationInCommentShouldBeNarrow)]
     [InlineData("’", RuleIdentifiers.SingleQuotationInCommentShouldBeNarrow)]
+    [InlineData("“", RuleIdentifiers.DoubleQuotationInCommentShouldBeNarrow)]
     [InlineData("”", RuleIdentifiers.DoubleQuotationInCommentShouldBeNarrow)]
     [InlineData("！", RuleIdentifiers.ExclamationInCommentShouldBeNarrow)]
+    [InlineData("＂", RuleIdentifiers.QuotationMarkInCommentShouldBeNarrow)]
     [InlineData("＃", RuleIdentifiers.SharpInCommentShouldBeNarrow)]
     [InlineData("＄", RuleIdentifiers.DollarInCommentShouldBeNarrow)]
     [InlineData("％", RuleIdentifiers.PercentInCommentShouldBeNarrow)]
     [InlineData("＆", RuleIdentifiers.AmpersandInCommentShouldBeNarrow)]
+    [InlineData("＇", RuleIdentifiers.ApostropheInCommentShouldBeNarrow)]
     [InlineData("（", RuleIdentifiers.ParenthesisInCommentShouldBeNarrow)]
     [InlineData("＊", RuleIdentifiers.AsteriskInCommentShouldBeNarrow)]
     [InlineData("＋", RuleIdentifiers.PlusInCommentShouldBeNarrow)]
@@ -29,7 +33,12 @@ public sealed class DiagnosticMessageTests
     [InlineData("？", RuleIdentifiers.QuestionInCommentShouldBeNarrow)]
     [InlineData("＠", RuleIdentifiers.AtMarkInCommentShouldBeNarrow)]
     [InlineData("［", RuleIdentifiers.SquareBracketInCommentShouldBeNarrow)]
+    [InlineData("＼", RuleIdentifiers.BackslashInCommentShouldBeNarrow)]
+    [InlineData("＾", RuleIdentifiers.CaretInCommentShouldBeNarrow)]
+    [InlineData("＿", RuleIdentifiers.UnderscoreInCommentShouldBeNarrow)]
+    [InlineData("｀", RuleIdentifiers.BacktickInCommentShouldBeNarrow)]
     [InlineData("｛", RuleIdentifiers.CurlyBracketInCommentShouldBeNarrow)]
+    [InlineData("｜", RuleIdentifiers.VerticalBarInCommentShouldBeNarrow)]
     [InlineData("￥", RuleIdentifiers.YenInCommentShouldBeNarrow)]
     public void MessageMentionsTargetCharacter(string targetChar, string ruleId)
     {

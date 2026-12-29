@@ -8,8 +8,26 @@ public sealed class DescriptorTests
         var analyzer = new JapaneseCommentAnalyzer();
         var descriptors = analyzer.SupportedDiagnostics;
 
-        Assert.Equal(28, descriptors.Length);
+        Assert.Equal(35, descriptors.Length);
         Assert.Equal(descriptors.Length, descriptors.Select(static d => d.Id).Distinct(StringComparer.Ordinal).Count());
+    }
+
+    [Fact]
+    public void RulesUsedInJapaneseSentencesAreDisabledByDefault()
+    {
+        var disabled = new JapaneseCommentAnalyzer().SupportedDiagnostics
+            .Where(static d => !d.IsEnabledByDefault)
+            .Select(static d => d.Id);
+
+        Assert.Equal(
+            [
+                RuleIdentifiers.ExclamationInCommentShouldBeNarrow,
+                RuleIdentifiers.AmpersandInCommentShouldBeNarrow,
+                RuleIdentifiers.CommaInCommentShouldBeNarrow,
+                RuleIdentifiers.DotInCommentShouldBeNarrow,
+                RuleIdentifiers.QuestionInCommentShouldBeNarrow
+            ],
+            disabled);
     }
 
     [Fact]

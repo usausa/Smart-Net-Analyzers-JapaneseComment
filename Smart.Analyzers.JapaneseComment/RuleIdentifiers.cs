@@ -12,11 +12,13 @@ internal static class RuleIdentifiers
     public const string DoubleQuotationInCommentShouldBeNarrow = "SAJ201D";
 
     public const string ExclamationInCommentShouldBeNarrow = "SAJFF01";
+    public const string QuotationMarkInCommentShouldBeNarrow = "SAJFF02";
     public const string SharpInCommentShouldBeNarrow = "SAJFF03";
     public const string DollarInCommentShouldBeNarrow = "SAJFF04";
     public const string PercentInCommentShouldBeNarrow = "SAJFF05";
     public const string AmpersandInCommentShouldBeNarrow = "SAJFF06";
 
+    public const string ApostropheInCommentShouldBeNarrow = "SAJFF07";
     public const string ParenthesisInCommentShouldBeNarrow = "SAJFF08";
 
     public const string AsteriskInCommentShouldBeNarrow = "SAJFF0A";
@@ -35,6 +37,11 @@ internal static class RuleIdentifiers
     public const string AtMarkInCommentShouldBeNarrow = "SAJFF20";
 
     public const string SquareBracketInCommentShouldBeNarrow = "SAJFF3B";
+    public const string BackslashInCommentShouldBeNarrow = "SAJFF3C";
+    public const string CaretInCommentShouldBeNarrow = "SAJFF3E";
+    public const string UnderscoreInCommentShouldBeNarrow = "SAJFF3F";
+    public const string BacktickInCommentShouldBeNarrow = "SAJFF40";
     public const string CurlyBracketInCommentShouldBeNarrow = "SAJFF5B";
+    public const string VerticalBarInCommentShouldBeNarrow = "SAJFF5C";
     public const string YenInCommentShouldBeNarrow = "SAJFFE5";
 }
