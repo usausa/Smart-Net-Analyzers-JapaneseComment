@@ -8,7 +8,7 @@ public sealed class DescriptorTests
         var analyzer = new JapaneseCommentAnalyzer();
         var descriptors = analyzer.SupportedDiagnostics;
 
-        Assert.Equal(35, descriptors.Length);
+        Assert.Equal(37, descriptors.Length);
         Assert.Equal(descriptors.Length, descriptors.Select(static d => d.Id).Distinct(StringComparer.Ordinal).Count());
     }
 
@@ -25,7 +25,9 @@ public sealed class DescriptorTests
                 RuleIdentifiers.AmpersandInCommentShouldBeNarrow,
                 RuleIdentifiers.CommaInCommentShouldBeNarrow,
                 RuleIdentifiers.DotInCommentShouldBeNarrow,
-                RuleIdentifiers.QuestionInCommentShouldBeNarrow
+                RuleIdentifiers.QuestionInCommentShouldBeNarrow,
+                RuleIdentifiers.TildeInCommentShouldBeNarrow,
+                RuleIdentifiers.MinusInCommentShouldBeNarrow
             ],
             disabled);
     }

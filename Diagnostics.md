@@ -12,6 +12,7 @@ Comments on directive lines, e.g. `#if DEBUG // ...`, are checked. The text of `
 | SAJ0004 | ⚠️ Warning | Ideographic space (U+3000) in a comment | Replace with a half-width space |
 | SAJ2019 | ⚠️ Warning | Full-width `‘’` in a comment | Replace with `'` |
 | SAJ201D | ⚠️ Warning | Full-width `“”` in a comment | Replace with `"` |
+| SAJ2212 | ⚠️ Warning (off by default) | Full-width `−` (U+2212) in a comment | Replace with `-` |
 | SAJFF01 | ⚠️ Warning (off by default) | Full-width `！` in a comment | Replace with `!` |
 | SAJFF02 | ⚠️ Warning | Full-width `＂` in a comment | Replace with `"` |
 | SAJFF03 | ⚠️ Warning | Full-width `＃` in a comment | Replace with `#` |
@@ -40,4 +41,5 @@ Comments on directive lines, e.g. `#if DEBUG // ...`, are checked. The text of `
 | SAJFF40 | ⚠️ Warning | Full-width `｀` in a comment | Replace with `` ` `` |
 | SAJFF5B | ⚠️ Warning | Full-width `｛｝` in a comment | Replace with `{}` |
 | SAJFF5C | ⚠️ Warning | Full-width `｜` in a comment | Replace with `\|` |
+| SAJFF5E | ⚠️ Warning (off by default) | Full-width `～〜￣` in a comment | Replace with `~` |
 | SAJFFE5 | ⚠️ Warning | Full-width `￥` in a comment | Replace with `¥` |

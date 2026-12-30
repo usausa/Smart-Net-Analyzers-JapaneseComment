@@ -23,6 +23,7 @@ public sealed class DiagnosticMessageTests
     [InlineData("＋", RuleIdentifiers.PlusInCommentShouldBeNarrow)]
     [InlineData("，", RuleIdentifiers.CommaInCommentShouldBeNarrow)]
     [InlineData("－", RuleIdentifiers.HyphenInCommentShouldBeNarrow)]
+    [InlineData("\u2212", RuleIdentifiers.MinusInCommentShouldBeNarrow)]
     [InlineData("．", RuleIdentifiers.DotInCommentShouldBeNarrow)]
     [InlineData("／", RuleIdentifiers.SlashInCommentShouldBeNarrow)]
     [InlineData("：", RuleIdentifiers.ColonInCommentShouldBeNarrow)]
@@ -39,6 +40,9 @@ public sealed class DiagnosticMessageTests
     [InlineData("｀", RuleIdentifiers.BacktickInCommentShouldBeNarrow)]
     [InlineData("｛", RuleIdentifiers.CurlyBracketInCommentShouldBeNarrow)]
     [InlineData("｜", RuleIdentifiers.VerticalBarInCommentShouldBeNarrow)]
+    [InlineData("～", RuleIdentifiers.TildeInCommentShouldBeNarrow)]
+    [InlineData("\u301C", RuleIdentifiers.TildeInCommentShouldBeNarrow)]
+    [InlineData("￣", RuleIdentifiers.TildeInCommentShouldBeNarrow)]
     [InlineData("￥", RuleIdentifiers.YenInCommentShouldBeNarrow)]
     public void MessageMentionsTargetCharacter(string targetChar, string ruleId)
     {

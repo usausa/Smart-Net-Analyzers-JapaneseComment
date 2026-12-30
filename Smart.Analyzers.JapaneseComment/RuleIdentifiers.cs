@@ -10,6 +10,7 @@ internal static class RuleIdentifiers
 
     public const string SingleQuotationInCommentShouldBeNarrow = "SAJ2019";
     public const string DoubleQuotationInCommentShouldBeNarrow = "SAJ201D";
+    public const string MinusInCommentShouldBeNarrow = "SAJ2212";
 
     public const string ExclamationInCommentShouldBeNarrow = "SAJFF01";
     public const string QuotationMarkInCommentShouldBeNarrow = "SAJFF02";
@@ -43,5 +44,6 @@ internal static class RuleIdentifiers
     public const string BacktickInCommentShouldBeNarrow = "SAJFF40";
     public const string CurlyBracketInCommentShouldBeNarrow = "SAJFF5B";
     public const string VerticalBarInCommentShouldBeNarrow = "SAJFF5C";
+    public const string TildeInCommentShouldBeNarrow = "SAJFF5E";
     public const string YenInCommentShouldBeNarrow = "SAJFFE5";
 }

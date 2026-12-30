@@ -10,6 +10,10 @@ public sealed class DisabledRuleTests
     [InlineData("// ，", RuleIdentifiers.CommaInCommentShouldBeNarrow)]
     [InlineData("// ．", RuleIdentifiers.DotInCommentShouldBeNarrow)]
     [InlineData("// ？", RuleIdentifiers.QuestionInCommentShouldBeNarrow)]
+    [InlineData("// \u2212", RuleIdentifiers.MinusInCommentShouldBeNarrow)]
+    [InlineData("// ～", RuleIdentifiers.TildeInCommentShouldBeNarrow)]
+    [InlineData("// \u301C", RuleIdentifiers.TildeInCommentShouldBeNarrow)]
+    [InlineData("// ￣", RuleIdentifiers.TildeInCommentShouldBeNarrow)]
     public void DisabledByDefaultRuleIsSilentUnlessEnabled(string source, string ruleId)
     {
         // Off by default.

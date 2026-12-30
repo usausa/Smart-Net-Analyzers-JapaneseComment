@@ -59,6 +59,14 @@ public sealed class JapaneseCommentAnalyzer : DiagnosticAnalyzer
         defaultSeverity: DiagnosticSeverity.Warning,
         isEnabledByDefault: true);
 
+    private static DiagnosticDescriptor RuleWideMinus { get; } = new(
+        id: RuleIdentifiers.MinusInCommentShouldBeNarrow,
+        title: "'−' (U+2212) should be narrow",
+        messageFormat: "Full-width '−' (U+2212) is used in a comment",
+        category: "Style",
+        defaultSeverity: DiagnosticSeverity.Warning,
+        isEnabledByDefault: false);  // Default off
+
     private static DiagnosticDescriptor RuleWideExclamation { get; } = new(
         id: RuleIdentifiers.ExclamationInCommentShouldBeNarrow,
         title: "'！' should be narrow",
@@ -283,6 +291,14 @@ public sealed class JapaneseCommentAnalyzer : DiagnosticAnalyzer
         defaultSeverity: DiagnosticSeverity.Warning,
         isEnabledByDefault: true);
 
+    private static DiagnosticDescriptor RuleWideTilde { get; } = new(
+        id: RuleIdentifiers.TildeInCommentShouldBeNarrow,
+        title: "'～〜￣' should be narrow",
+        messageFormat: "Full-width '～〜￣' is used in a comment",
+        category: "Style",
+        defaultSeverity: DiagnosticSeverity.Warning,
+        isEnabledByDefault: false);  // Default off
+
     private static DiagnosticDescriptor RuleWideYen { get; } = new(
         id: RuleIdentifiers.YenInCommentShouldBeNarrow,
         title: "'￥' should be narrow",
@@ -325,9 +341,11 @@ public sealed class JapaneseCommentAnalyzer : DiagnosticAnalyzer
         RuleWideBacktick,
         RuleWideCurlyBracket,
         RuleWideVerticalBar,
+        RuleWideTilde,
         RuleWideYen,
         RuleWideSingleQuotation,
-        RuleWideDoubleQuotation
+        RuleWideDoubleQuotation,
+        RuleWideMinus
     ];
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => Rules;
@@ -429,6 +447,7 @@ public sealed class JapaneseCommentAnalyzer : DiagnosticAnalyzer
             '　' => RuleWideSpace,
             '‘' or '’' => RuleWideSingleQuotation,
             '“' or '”' => RuleWideDoubleQuotation,
+            '\u2212' => RuleWideMinus,
             '！' => RuleWideExclamation,
             '＂' => RuleWideQuotationMark,
             '＃' => RuleWideSharp,
@@ -457,6 +476,7 @@ public sealed class JapaneseCommentAnalyzer : DiagnosticAnalyzer
             '｀' => RuleWideBacktick,
             '｛' or '｝' => RuleWideCurlyBracket,
             '｜' => RuleWideVerticalBar,
+            '～' or '\u301C' or '￣' => RuleWideTilde,
             '￥' => RuleWideYen,
             _ => null
         };
